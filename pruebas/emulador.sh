@@ -9,7 +9,12 @@ for n in 1 2 3 4; do
 done
 [ -z "$vivo" ] && mal=1; grep -qE "FATAL EXCEPTION|Fatal signal|Uncaught" salida/app.txt && mal=1
 # La pantalla de bienvenida solo aparece si la Biblia cargó
-adb shell uiautomator dump /sdcard/v.xml >/dev/null 2>&1; adb shell cat /sdcard/v.xml | grep -o "Bienvenido" | head -1 > salida/avisos.txt; grep -q Bienvenido salida/avisos.txt || mal=1
+# (la lectura de la pantalla a veces falla en un emulador lento: se intenta varias veces)
+for n in 1 2 3 4 5 6; do
+  adb shell uiautomator dump /sdcard/v.xml > salida/lectura.txt 2>&1; adb shell cat /sdcard/v.xml > salida/v.xml 2>&1
+  grep -q "Bienvenido" salida/v.xml && break; sleep 8; adb exec-out screencap -p > salida/app.png
+done
+if grep -q "Bienvenido" salida/v.xml; then echo Bienvenido > salida/avisos.txt; else (echo "Sin bienvenida:"; cat salida/lectura.txt; grep -o 'text="[^"]\+"' salida/v.xml | head) > salida/avisos.txt; mal=1; fi
 adb root; sleep 5; adb wait-for-device; adb shell pm grant $A android.permission.POST_NOTIFICATIONS; adb shell am force-stop $A
 CONF=$(node pruebas/aviso.mjs preparar) || mal=1; sleep 2
 adb shell "am start-foreground-service -n $A/mx.misapps.Enlace --es conf '$CONF'" >> salida/avisos.txt 2>&1; sleep 15
