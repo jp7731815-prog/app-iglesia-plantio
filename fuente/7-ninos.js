@@ -24,7 +24,7 @@
     <div class="ca"><h3>¿Qué aprendimos?</h3><p style="font-size:19px">${esc(h.e)}</p></div><div class="ca"><h3>Para platicar</h3><p>${esc(h.h)}</p></div><div class="ca"><h3>Oración para hoy</h3><p>${esc(h.o)}</p></div>
     <div class="fi"><button class="b w" data-a="leePasaje" data-i="${esc(h.c)}">Leer ${esc(h.c)} en la Biblia</button></div><div class="fi"><button class="b w" data-a="cambia" data-i="nino/${i}:0">Otra vez</button>${s ? `<button class="b w" data-a="cambia" data-i="nino/${+i + 1}:0">Siguiente: ${esc(s.t)}</button>` : ''}</div>`; };
   const vNinoPreg = i => { if (!preg || preg.i !== +i) return vNinoFin(i); const h = NINOS[i], [q, o] = h.p[preg.n], ok = preg.ok; return `<p class="s">Pregunta ${preg.n + 1} de ${h.p.length}</p>${filas(h.id)}<h2 style="margin-top:16px">${esc(q)}</h2><div class="op" style="font-size:20px">${preg.o.map(x => `<button data-a="ninoResp" data-i="${esc(x)}"${ok || preg.mal.includes(x) ? ' disabled' : ''} class="${ok && x === o[0] ? 'si' : preg.mal.includes(x) ? 'no' : ''}">${esc(x)}</button>`).join('')}</div><p role="status" style="margin-top:14px;font-weight:700;font-size:19px">${ok ? (preg.nueva ? '¡Muy bien! Ganaste una estrella.' : '¡Muy bien!') : preg.mal.length ? 'Casi. Piénsalo otra vez.' : ''}</p>${ok ? `<div class="fi"><button class="b" data-a="ninoSig">${preg.n + 1 < h.p.length ? 'Siguiente pregunta' : 'Ver mis estrellas'}</button></div>` : ''}`; };
-  const vColorea = i => { const h = NINOS[i]; return `<h2>${esc(h.t)}</h2><p style="margin:4px 0 12px">Escoge un color y toca el dibujo.</p><div class="nlam" id="ncol" style="border:2px solid var(--line)">${pintado(h)}</div><div class="npal">${COL.map(([k, t]) => `<button data-a="ninoCol" data-i="${k}" style="background:${k}" aria-label="${t}" aria-pressed="${k === pinc}"></button>`).join('')}</div>${T ? `<div class="fi"><button class="b oro" data-a="ninoImprime" data-i="${i}">Imprimir para colorear</button></div>` : ''}<div class="fi"><button class="b" data-a="ninoGuarda" data-i="${i}">Guardar mi dibujo</button><button class="b w" data-a="ninoGuarda" data-i="${i}:b">Guardarlo en blanco</button></div><div class="fi"><button class="b w" data-a="ninoLimpia" data-i="${h.id}">Empezar de nuevo</button></div>`; };
+  const vColorea = i => { const h = NINOS[i]; return `<h2>${esc(h.t)}</h2><p style="margin:4px 0 12px">Escoge un color y toca el dibujo.</p><div class="nlam" id="ncol" style="border:2px solid var(--line)">${pintado(h)}</div><div class="npal">${COL.map(([k, t]) => `<button data-a="ninoCol" data-i="${k}" style="background:${k}" aria-label="${t}" aria-pressed="${k === pinc}"></button>`).join('')}</div>${T || !window.claude ? `<div class="fi"><button class="b oro" data-a="ninoImprime" data-i="${i}">Imprimir para colorear</button></div>` : ''}<div class="fi"><button class="b" data-a="ninoGuarda" data-i="${i}">Guardar mi dibujo</button><button class="b w" data-a="ninoGuarda" data-i="${i}:b">Guardarlo en blanco</button></div><div class="fi"><button class="b w" data-a="ninoLimpia" data-i="${h.id}">Empezar de nuevo</button></div>`; };
   Object.assign(VISTAS, { ninos: vNinos, nino: vNino, ninofin: vNinoFin, ninopreg: vNinoPreg, colorea: vColorea,
     historias: () => `<button class="nban" data-a="ir" data-i="ninos"><div class="nlam">${DIB.svg('jonas', 3, 'q')}</div><span><b>Historias para niños</b><span>${NINOS.length} cuentos con dibujos, preguntas y estrellas</span></span></button><div style="height:18px"></div>` + vHistorias() });
 
@@ -39,6 +39,12 @@
   });
   const baja = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
 
+  // En iPhone se abre el menú de compartir, que trae Imprimir y Guardar imagen; en una computadora se descarga
+  const enWeb = async (c, nombre) => {
+    const b = await (await fetch(c.toDataURL('image/png'))).blob(), f = new File([b], nombre, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') toast('No se pudo abrir el menú. Tócalo otra vez.'); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); toast('Listo. Busca el dibujo en tus descargas.');
+  };
   // Las apps instaladas antes reciben las pantallas nuevas solas, pero imprimir y guardar necesitan el APK nuevo
   const falta = () => pide('Falta actualizar la app', [['z', 'Para imprimir y guardar dibujos, descarga la app otra vez e instálala encima. No borres la que tienes, para que se queden tus estrellas y todo lo demás.', 'txt']], () => { abreFuera(LINK); }, 'Descargar');
   Object.assign(A, {
@@ -54,11 +60,12 @@
       const [i, b] = x.split(':'), nombre = NINOS[i].id + (b ? '-para-colorear' : '-coloreado') + '.png'; if (T && !T.imagen) return falta();
       try {
         const c = await aPNG(i, !!b); if (T) return T.imagen(nombre, c.toDataURL('image/png').split(',')[1]);
+        if (!window.claude) return await enWeb(c, nombre);
         const s = await Promise.race([baja, new Promise(r => setTimeout(r, 4000, null))]); if (!s) return toast('Aquí no se puede guardar el dibujo.');
         await s.save({ filename: nombre, data: await new Promise(r => c.toBlob(r, 'image/png')) }); toast('Listo. Busca el dibujo en tus descargas.');
       } catch (e) { toast('No se guardó el dibujo. Inténtalo otra vez.'); }
     },
-    async ninoImprime(i) { if (!T.imprimir) return falta(); try { T.imprimir(NINOS[i].t, (await aPNG(i, true)).toDataURL('image/png').split(',')[1]); } catch (e) { toast('No se pudo preparar el dibujo. Inténtalo otra vez.'); } }
+    async ninoImprime(i) { if (!T) return A.ninoGuarda(i + ':b'); if (!T.imprimir) return falta(); try { T.imprimir(NINOS[i].t, (await aPNG(i, true)).toDataURL('image/png').split(',')[1]); } catch (e) { toast('No se pudo preparar el dibujo. Inténtalo otra vez.'); } }
   });
   document.addEventListener('click', e => { const z = e.target.closest('#ncol :is(path,circle,ellipse,rect)'); if (!z) return; const id = NINOS[vista.i].id; z.style.fill = pinc; (S.npi[id] ||= {})[[...document.querySelectorAll('#ncol :is(' + PZ + ')')].indexOf(z)] = pinc; save(); });
 }
