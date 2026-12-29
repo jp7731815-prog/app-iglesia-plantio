@@ -4,7 +4,7 @@
 
 | Carpeta | Qué tiene |
 | --- | --- |
-| `contenido/` | Lecciones, devocionales, historias, himnos y versículos. Es lo más fácil de cambiar |
+| `contenido/` | Lecciones, temas de doctrina y vida cristiana, explicaciones de la Biblia, devocionales, historias, juegos, himnos y versículos. Es lo más fácil de cambiar |
 | `fuente/` | El código, en orden: base, nube, Biblia, pantallas, juegos y acciones |
 | `android/` | La parte de Android: notificaciones, voz y actualizaciones |
 | `firestore.rules` | Quién puede ver y escribir en Firebase |

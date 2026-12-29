@@ -1,6 +1,32 @@
 // HIMNOS de dominio público: se publicaron antes de 1929 o sus autores murieron hace más de cien años.
-// No agregues aquí la letra de cantos recientes: tienen derechos de autor. Para esos usa CANTOS, que abre el video.
+// No agregues aquí la letra de cantos recientes: tienen derechos de autor. Para esos usa CANTOS, que abre la página donde está la letra.
 const HIMNOS = [
+['Cerca de ti, Señor', 'Versión de Tomás M. Westrup (murió en 1909)', `Cerca de ti, Señor,
+quiero morar;
+tu grande y tierno amor
+quiero gozar.
+Llena mi pobre ser,
+limpia mi corazón,
+hazme tu rostro ver
+en comunión.
+
+Pasos inciertos doy,
+el sol se va;
+mas si contigo estoy
+no temo ya.
+Himnos de gratitud
+ferviente cantaré,
+y fiel a ti, Jesús,
+siempre seré.
+
+Día feliz veré,
+creyendo en ti,
+en que yo habitaré
+cerca de ti.
+Mi voz alabará
+tu dulce nombre allí,
+y mi alma gozará
+cerca de ti.`],
 ['¡Oh, qué amigo nos es Cristo!', 'Versión de Leandro Garza Mora, 1908', `¡Oh, qué amigo nos es Cristo!
 Él llevó nuestro dolor,
 y nos manda que llevemos
@@ -240,4 +266,67 @@ en el pesebre, del mundo la luz,
 astro de eterno fulgor.`]
 ];
 // Cantos con derechos de autor o sin fecha segura: se buscan en YouTube
-const CANTOS = ['Preciosa sangre', 'Inmolado', 'Solo de Jesús la sangre', 'Cuán grande es él', 'Más allá del sol', 'Cuando allá se pase lista', 'Yo tengo un amigo que me ama', 'Alabaré'];
+// CANTOS: solo el enlace a la página de la letra, nunca la letra. [título, enlace]. Sin enlace, la app busca la letra en Google.
+const CANTOS = [
+['Himnos y coros', '', [
+  ['Sangre inmolada (Príncipes de Sion)', 'https://www.generacionpentecostal.com/letra-sangre-inmolada-de-principes-de-sion/'],
+  ['Solo de Jesús la sangre', 'https://hymnary.org/text/que_me_puede_dar_perdon'],
+  ['Yo tengo un amigo que me ama y Alabaré', 'https://www.letras.com/ministerio-elim/cadena-de-coros/'],
+  ['Grande gozo hay en mi alma', 'https://hymnary.org/text/grande_gozo_hay_en_mi_alma_hoy_pues'],
+  ['Santo, santo tú eres', 'https://www.generacionpentecostal.com/letra-santo-santo-tu-eres/'],
+  ['Ya viene Cristo, señales hay', 'https://www.generacionpentecostal.com/letra-de-ya-viene-cristo-senales-hay/'],
+  ['Viene Cristo', 'https://www.generacionpentecostal.com/letra-viene-cristo-de-alabanza-y-adoracion/'],
+  ['Hay victoria en Jesús'], ['El nombre de Jesús es dulce'], ['A solas al huerto yo voy'], ['Cuando andemos con Dios'], ['Oh, yo quiero andar con Cristo'], ['Fuego santo'], ['Un solo Dios'], ['En el nombre de Jesús'],
+  ['Preciosa sangre'], ['Inmolado'], ['Cuán grande es él'], ['Más allá del sol', 'https://www.letras.com/manuel-bonilla/mas-alla-del-sol/'], ['Cuando allá se pase lista']]],
+['Príncipes de Sion', 'https://www.generacionpentecostal.com/etiqueta/principes-de-sion/', [
+  ['Ya viene Cristo', 'https://www.generacionpentecostal.com/letra-ya-viene-cristo-de-principes-de-sion/'],
+  ['Cantemos alegres', 'https://www.generacionpentecostal.com/letra-cantemos-alegres-de-principes-de-sion/'],
+  ['De agradecido canto', 'https://www.generacionpentecostal.com/letra-de-agradecido-canto-de-principes-de-sion/'],
+  ['Santo eres', 'https://cancionescristianas.net/coros/letra-santo-eres-principes-de-sion']]],
+['Stanislao Marino', '', [
+  ['Solo el poder de Dios', 'https://www.letras.com/stanislao-marino/solo-el-poder-de-dios/'],
+  ['¿A quién iremos?', 'https://www.letras.com/stanislao-marino/1538274/'],
+  ['Susténtame, Señor', 'https://www.letras.com/stanislao-marino/sustentame-senor/'],
+  ['¿Por qué te alejas de tu Señor?', 'https://www.letras.com/stanislao-marino/por-que-te-alejas-de-tu-senor/']]],
+['Manuel Bonilla', '', [
+  ['Qué lindo es mi Cristo', 'https://www.letras.com/manuel-bonilla/que-lindo-es-mi-cristo/'],
+  ['Esta lucecita', 'https://www.letras.com/manuel-bonilla/esta-lucecita/'],
+  ['El barco de Jesucristo', 'https://www.letras.com/manuel-bonilla/el-barco-de-jesucristo/'],
+  ['Sin Cristo', 'https://www.letras.com/manuel-bonilla/sin-cristo/']]],
+['Miel San Marcos', 'https://www.letras.com/miel-san-marcos/', [
+  ['No hay lugar más alto', 'https://www.letras.com/miel-san-marcos/no-hay-lugar-mas-alto/'],
+  ['Grande y fuerte', 'https://www.letras.com/miel-san-marcos/grande-y-fuerte/'],
+  ['Levántate, Señor', 'https://www.letras.com/miel-san-marcos/levantate-seor/'],
+  ['Los muros caerán', 'https://www.letras.com/miel-san-marcos/los-muros-caeran/'],
+  ['Danzo en el río', 'https://www.letras.com/miel-san-marcos/yo-danzo-en-el-rio/'],
+  ['Mil gracias', 'https://www.letras.com/miel-san-marcos/mil-gracias/'],
+  ['Gracias, Dios', 'https://www.letras.com/miel-san-marcos/gracias-dios/'],
+  ['Música del cielo', 'https://www.letras.com/miel-san-marcos/1968558/'],
+  ['Unidos', 'https://www.letras.com/miel-san-marcos/unidos/'],
+  ['Impresionante', 'https://www.letras.com/miel-san-marcos/impresionante/'],
+  ['Amamos tu presencia', 'https://www.letras.com/miel-san-marcos/amamos-tu-presencia/'],
+  ['Su poder', 'https://www.letras.com/miel-san-marcos/su-poder/'],
+  ['Acercarme a ti', 'https://www.letras.com/miel-san-marcos/acercarme-a-ti/']]],
+['Marcos Witt', 'https://www.letras.com/marcos-witt/', [
+  ['Al que es digno', 'https://www.letras.com/marcos-witt/278619/'],
+  ['Quiero levantar mis manos', 'https://www.letras.com/marcos-witt/268346/'],
+  ['Más que palabras', 'https://www.letras.com/marcos-witt/268345/'],
+  ['Tu mirada', 'https://www.letras.com/marcos-witt/274360/'],
+  ['Tu harás', 'https://www.letras.com/marcos-witt/1352337/'],
+  ['Tu nombre, oh Dios', 'https://www.letras.com/marcos-witt/268351/'],
+  ['Somos el pueblo de Dios', 'https://www.letras.com/marcos-witt/274357/'],
+  ['Danzaré, cantaré', 'https://www.letras.com/marcos-witt/268341/'],
+  ['De gloria en gloria', 'https://www.letras.com/marcos-witt/276535/'],
+  ['Tú y yo', 'https://www.letras.com/marcos-witt/1502359/'],
+  ['Quiero cantar una linda canción', 'https://www.letras.com/marcos-witt/quiero-cantar-una-linda-cancion/'],
+  ['Rey de gloria', 'https://www.letras.com/marcos-witt/rey-de-gloria/'],
+  ['En los montes, en los valles', 'https://www.letras.com/marcos-witt/838197/']]],
+['Otros cantantes', '', [
+  ['Alaba a Dios (Danny Berrios)', 'https://www.letras.com/danny-berrios/1050730/'],
+  ['Aleluya (Jesús Adrián Romero)', 'https://www.letras.com/jesus-adrian-romero/316691/'],
+  ['Pertenezco a Cristo (Marco Barrientos)', 'https://www.letras.com/marco-barrientos/958462/'],
+  ['Te doy gloria (Marco Barrientos)', 'https://www.letras.com/marco-barrientos/te-doy-gloria/'],
+  ['Tú eres Dios (Marco Barrientos)', 'https://www.letras.com/marco-barrientos/tu-eres-dios/'],
+  ['Asombroso (Marco Barrientos)', 'https://www.letras.com/marco-barrientos/asombroso/'],
+  ['Adorad al Cordero santo (Marco Barrientos)', 'https://www.letras.com/marco-barrientos/adorad-al-cordero-santo/']]]
+];

@@ -24,13 +24,13 @@ La base de nuestra fe es esta: hay un solo Dios. No tres dioses ni tres personas
 @Isaías 44:6
 @Marcos 12:29
 # ¿Y el Padre, el Hijo y el Espíritu Santo?
-Son maneras en que el mismo Dios se ha dado a conocer. Como Padre creó todas las cosas. En el Hijo vino a salvarnos hecho hombre. Como Espíritu Santo vive en los creyentes. Una persona puede ser papá, hijo y maestro sin ser tres personas; el ejemplo se queda corto, pero ayuda a entender.
+Son maneras en que el mismo Dios se ha dado a conocer. Como Padre creó todas las cosas. En el Hijo vino a salvarnos hecho hombre. Como Espíritu Santo vive en los creyentes. Es el mismo Dios en cada caso, y su nombre es Jesús.
 @Malaquías 2:10
 @2 Corintios 3:17
 # ¿Cómo se manifestó?
 @1 Timoteo 3:16
 # Para platicar con respeto
-Muchos cristianos sinceros creen en la Trinidad. Podemos explicar lo que creemos con la Biblia abierta, sin pelear y sin burlarnos.
+Explicamos lo que creemos con la Biblia abierta, con firmeza, sin pelear y sin burlarnos de nadie.
 @1 Pedro 3:15
 ?¿Cómo le explicarías a un amigo que Dios es uno solo?
 ?¿Qué cambia en tu oración al saber que hablas con un solo Dios?`],
@@ -256,5 +256,221 @@ La Biblia enseña que habrá resurrección y juicio, y que Dios hará cielo nuev
 No con miedo, sino preparados: amando, trabajando, sirviendo y hablando de Cristo a otros.
 @Tito 2:12-13
 ?Si el Señor viniera hoy, ¿qué quisieras tener arreglado?
-?¿A quién te gustaría hablarle de Jesús?`]
+?¿A quién te gustaría hablarle de Jesús?`],
+['Soy una nueva criatura', 'Lo que cambió cuando vine a Cristo', `
+Cuando te entregaste a Cristo empezó algo nuevo. Tu pasado es real, pero ya no te define.
+@2 Corintios 5:17
+# Lo que Dios dice de ti
+- Eres su hijo.
+@Juan 1:12
+- Eres perdonado.
+@Colosenses 1:14
+- Eres parte de su pueblo.
+@1 Pedro 2:9-10
+# Todavía estoy creciendo
+Un recién nacido no camina el primer día. Dios sigue trabajando en ti.
+@Filipenses 1:6
+# Quitar y poner
+@Efesios 4:22-24
+?¿Qué mentira creías de ti antes de conocer a Cristo?
+?¿Qué cosa vieja necesitas quitarte esta semana?`],
+['Cómo leer la Biblia', 'Un método sencillo para cada día', `
+No hace falta ser experto. Hace falta constancia.
+@Josué 1:8
+# Por dónde empezar
+Juan, después Hechos, y luego Génesis. Un salmo o un proverbio por día también ayuda.
+# Cuatro pasos
+- Ora: pide entender.
+@Salmo 119:18
+- Lee: un trozo corto, dos veces.
+- Pregunta: ¿qué dice?, ¿qué me enseña de Dios?, ¿qué tengo que hacer?
+- Vive: escoge una sola cosa para hoy.
+@Santiago 1:22
+# Si no entiendes algo
+En esta app, toca el versículo y luego "¿Qué significa?". También puedes preguntarle al encargado.
+@Hechos 8:30-31
+?¿A qué hora vas a leer mañana?
+?¿Qué versículo te gustaría aprender de memoria?`],
+['Cómo orar', 'Hablar con Dios sin complicarse', `
+Orar es hablar con Dios y también escucharlo. No necesitas palabras elegantes.
+@Mateo 6:6
+# Una guía para empezar
+- Alábalo por quién es.
+- Dale gracias por algo concreto.
+- Reconoce tus faltas.
+- Pide por otros y luego por ti.
+- Quédate un momento en silencio.
+@Filipenses 4:6
+# En el nombre de Jesús
+@Juan 16:24
+# Si no sientes nada
+La oración no se mide por lo que sentimos. Sigue.
+@Lucas 18:1
+# Si la respuesta es no
+Dios también contesta "no" y "espera". A Pablo le pasó.
+@2 Corintios 12:8-9
+?¿Qué te estorba para orar?
+?¿Por qué tres personas vas a orar esta semana?`],
+['Vencer la tentación', 'Preparado antes de que llegue', `
+La tentación no es pecado. Jesús fue tentado y no pecó.
+@Hebreos 4:15
+# Conoce tu punto débil
+Muchos caen cuando tienen hambre, enojo, soledad o cansancio. Cuídate en esos momentos.
+@1 Corintios 10:12
+# Qué hacer
+- Aléjate del lugar o de la conversación.
+@2 Timoteo 2:22
+- Contesta con la Palabra.
+@Salmo 119:11
+- Pide ayuda a alguien maduro.
+@Santiago 5:16
+- Busca la salida que Dios da.
+@1 Corintios 10:13
+?¿Cuándo eres más débil?
+?¿A quién le puedes hablar cuando estés a punto de caer?`],
+['Cuando vuelvo a fallar', 'Levantarse sin esconderse', `
+Todos tropezamos. Lo importante es qué hacemos después.
+@Proverbios 24:16
+# No te escondas
+Adán se escondió, y Dios salió a buscarlo.
+@Génesis 3:9
+# Regresa pronto
+@1 Juan 1:9
+@1 Juan 2:1
+# Repara el daño
+Pide perdón, devuelve lo que tomaste, di la verdad.
+@Mateo 5:23-24
+# Que no se vuelva costumbre
+La gracia no es permiso para seguir igual.
+@Romanos 6:1-2
+# Si es algo que no puedes dejar
+Hay hábitos que necesitan más que buena voluntad. Habla con el pastor y busca también ayuda profesional.
+?¿Qué haces normalmente cuando fallas?
+?¿Qué paso de reparación te falta dar?`],
+['Aprender a perdonar', 'Como Dios me perdonó', `
+Jesús contó de un hombre al que le perdonaron muchísimo y que no quiso perdonar poco.
+@Mateo 18:32-33
+# Por qué perdonar
+@Colosenses 3:13
+# Cómo empezar
+- Dile a Dios lo que te hicieron y cómo te dolió.
+- Decide no vengarte.
+@Romanos 12:19
+- Ora por esa persona, aunque te cueste.
+@Lucas 6:28
+- Repítelo cuando vuelva el recuerdo.
+# Perdonar no es
+Seguir en peligro, callar un delito ni confiar de inmediato. Puedes perdonar y también poner límites.
+@Proverbios 22:3
+?¿A quién te cuesta perdonar?
+?¿Qué has recibido tú de Dios que no merecías?`],
+['Cristo en mi casa', 'La fe empieza con los de adentro', `
+Es más fácil parecer cristiano en el templo que en la cocina.
+@Josué 24:15
+# Primero el ejemplo
+Tu familia va a creer más en lo que ve que en lo que dices.
+@1 Pedro 3:1-2
+# Cosas pequeñas
+- Pide perdón primero.
+- Ayuda sin que te lo pidan.
+- Ora antes de comer.
+- Baja la voz.
+@Colosenses 3:12-13
+# Si mi familia no cree
+No los presiones ni los regañes. Ámalos y ora.
+@Hechos 16:31
+# Si en mi casa me lastiman
+Dios no pide que lo aguantes. Díselo a alguien de confianza y pide ayuda; en una emergencia, llama al 911.
+?¿Qué diría tu familia de tu cambio?
+?¿Qué puedes hacer hoy por alguien de tu casa?`],
+['Servir en la iglesia', 'Todos tenemos algo que dar', `
+@Marcos 10:45
+# Dios te dio algo
+@1 Pedro 4:10
+# Cómo descubrirlo
+- ¿Qué necesidad ves y te mueve el corazón?
+- ¿Qué haces bien o te gustaría aprender?
+- ¿Qué te dicen los hermanos?
+# Empieza por lo sencillo
+Acomodar sillas, recibir gente, limpiar o visitar también es ministerio.
+@Mateo 25:21
+# Sin descuidarte
+Servir no sustituye tu tiempo con Dios ni con tu familia.
+@Lucas 10:41-42
+# Con el corazón correcto
+@Colosenses 3:23-24
+?¿En qué puedes servir este mes?
+?¿Sirves para que te vean o por amor?`],
+['Contar mi testimonio', 'Lo que Dios hizo conmigo', `
+No necesitas saber toda la Biblia para contar lo que Jesús hizo en ti. El ciego de Juan 9 solo dijo lo que sabía.
+@Juan 9:25
+# Tres partes
+- Cómo era mi vida antes.
+- Cómo encontré a Cristo.
+- Qué ha cambiado.
+# Consejos
+- Que dure unos tres minutos.
+- Habla más de Jesús que de tu pecado.
+- No exageres ni inventes.
+- No cuentes cosas privadas de otras personas.
+@Hechos 26:22
+# Con buen modo
+@1 Pedro 3:15
+?Escribe tu testimonio en nueve renglones: tres por cada parte.
+?¿A quién se lo vas a contar?`],
+['Cuando llegan las pruebas', 'Firmes sin hacernos los fuertes', `
+Venir a Cristo no quita todos los problemas. Jesús lo avisó.
+@Juan 16:33
+# Qué pueden producir
+@Santiago 1:2-4
+# Qué no significan
+No siempre son castigo, ni quieren decir que Dios te dejó.
+@Romanos 8:35
+@Hebreos 13:5
+# Qué hacer
+- Dile a Dios la verdad de cómo te sientes.
+@Salmo 62:8
+- No te aísles.
+@Hebreos 10:25
+- Recuerda lo que ya hizo por ti.
+- Pide ayuda práctica, también a un médico o a un psicólogo si hace falta.
+@Isaías 41:10
+?¿Qué prueba estás pasando?
+?¿Qué ha hecho Dios antes por ti que te ayude a confiar hoy?`],
+['Tiempo, dinero y talentos', 'Administrar lo que es de Dios', `
+Todo es de Dios, y nosotros lo administramos.
+@Salmo 24:1
+@1 Corintios 4:2
+# El tiempo
+@Efesios 5:15-16
+# El dinero
+Trabaja con honradez, evita deudas que no puedes pagar, da con alegría y ahorra algo.
+@Proverbios 3:9
+@2 Corintios 9:7
+# Los talentos
+Dios no te pide lo que le dio a otro, sino usar lo tuyo.
+@Mateo 25:15
+# El cuerpo
+Dormir, comer y atenderte también es cuidar algo de Dios.
+@1 Corintios 6:19-20
+?¿En qué se te va más tiempo?
+?¿Qué talento tienes guardado?`],
+['Hacer discípulos', 'Enseñar a otro lo que aprendí', `
+La última lección es empezar a enseñar.
+@Mateo 28:19-20
+# La cadena
+Pablo le enseñó a Timoteo, Timoteo a otros, y ellos a otros más.
+@2 Timoteo 2:2
+# Cómo hacerlo
+- Ora por una persona.
+- Invítala y acompáñala.
+- Lean juntos estas lecciones, una por semana.
+- Contesta lo que sepas y pregunta al pastor lo que no.
+- Cuídala cuando falle.
+@1 Tesalonicenses 2:8
+# No hace falta ser perfecto
+@1 Corintios 11:1
+Sigue a Cristo, y otros podrán seguir tu ejemplo.
+?¿Quién caminó contigo cuando empezaste?
+?¿Con quién vas a empezar tú?`]
 ];

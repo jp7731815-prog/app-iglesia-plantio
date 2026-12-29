@@ -1,5 +1,5 @@
 // ===================== 6. ACCIONES: lo que pasa al tocar cada botón (data-a) =====================
-const VISTAS = { inicio: vInicio, biblia: vBiblia, oracion: vOracion, aprender: vAprender, avisos: vAvisos, ajustes: vAjustes, devocional: vDevocional, libros: vLibros, caps: vCaps, marcados: vMarcados, buscar: vBuscar, discipulado: vDiscipulado, leccion: vLeccion, historias: vHistorias, historia: vHistoria, memoria: vMemoria, aprende: vAprende, himnos: vHimnos, himno: vHimno, juegos: vJuegos, juego: vJuego, aviso: vAviso, hermanos: vHermanos };
+const VISTAS = { inicio: vInicio, biblia: vBiblia, oracion: vOracion, aprender: vAprender, avisos: vAvisos, ajustes: vAjustes, devocional: vDevocional, libros: vLibros, caps: vCaps, marcados: vMarcados, buscar: vBuscar, discipulado: vDiscipulado, leccion: vLeccion, historias: vHistorias, historia: vHistoria, memoria: vMemoria, aprende: vAprende, himnos: vHimnos, temas: vTemas, tema: vTema, explica: vExplica, himno: vHimno, juegos: vJuegos, juego: vJuego, aviso: vAviso, hermanos: vHermanos };
 let vista = { v: 'inicio', i: '' }, pila = [];
 const esTab = v => TABS.some(t => t[0] === v);
 const pinta = (quieto = false) => {
@@ -11,8 +11,10 @@ const pinta = (quieto = false) => {
   $('nv').innerHTML = TABS.map(([k, t]) => `<button data-a="tab" data-i="${k}"${k === raiz ? ' aria-current="page"' : ''}>${ico(k)}${t}${nu[k] ? `<span class="nu">${nu[k] > 99 ? '99+' : nu[k]}</span>` : ''}</button>`).join('');
   if (vista.v === 'ajustes') $('hd').onchange = e => { S.hora = +e.target.value; save(); recuerda(); toast(S.hora < 0 ? 'Ya no te avisamos del versículo.' : 'Listo, te avisamos cada día.'); };
   if (vista.v === 'buscar') { $('fb').onsubmit = e => { e.preventDefault(); $('q').blur(); buscaEn($('q').value.trim()); }; }
+  if (vista.v === 'himnos') $('fl').onsubmit = e => { e.preventDefault(); const q = $('ql').value.trim(); if (q) abreFuera(urlLetra(q)); };
   scrollTo(0, quieto ? y : 0);
 };
+const abreFuera = u => { window.open(u, '_blank') || (location.href = u); };
 const ir = (v, i = '') => { pila.push({ ...vista, y: scrollY }); vista = { v, i }; elegidos = []; tapa = 0; pinta(); if (v === 'hermanos') listaHermanos(); };
 window.atras = () => { if (elegidos.length) { elegidos = []; pinta(true); return true; } const p = pila.pop(); if (p) { vista = p; pinta(); scrollTo(0, p.y || 0); return true; } if (S.n && vista.v !== 'inicio') { vista = { v: 'inicio', i: '' }; pinta(); return true; } return false; };
 $('atras').onclick = () => window.atras(); $('aj').onclick = () => { if (vista.v !== 'ajustes') ir('ajustes'); };
@@ -23,7 +25,7 @@ const pub = i => S.P.find(x => x.id === i), LINK = 'https://github.com/jp7731815
 
 // Formulario para publicar o cambiar algo
 const forma = (k, p = {}) => {
-  const c = { aviso: [['t', 'Título', 'text', p.t], ['x', 'Aviso', 'area', p.x]], evento: [['t', '¿Qué evento es?', 'text', p.t], ['f', 'Fecha', 'date', p.f || hoy()], ['h', 'Hora', 'time', p.h], ['x', 'Detalles', 'area', p.x]], cadena: [['t', '¿Por qué vamos a orar?', 'text', p.t], ['x', 'Detalles', 'area', p.x], ['f', 'Último día (opcional)', 'date', p.f]], devocional: [['t', 'Título', 'text', p.t], ['f', '¿Para qué día?', 'date', p.f || hoy()], ['x', 'Devocional', 'area', p.x]], leccion: [['t', 'Título', 'text', p.t], ['x', 'Lección', 'area', p.x]], canto: [['t', 'Nombre del canto', 'text', p.t], ['l', 'Enlace del video', 'url', p.l], ['x', 'Notas, por ejemplo el tono', 'area', p.x]] }[k];
+  const c = { aviso: [['t', 'Título', 'text', p.t], ['x', 'Aviso', 'area', p.x]], evento: [['t', '¿Qué evento es?', 'text', p.t], ['f', 'Fecha', 'date', p.f || hoy()], ['h', 'Hora', 'time', p.h], ['x', 'Detalles', 'area', p.x]], cadena: [['t', '¿Por qué vamos a orar?', 'text', p.t], ['x', 'Detalles', 'area', p.x], ['f', 'Último día (opcional)', 'date', p.f]], devocional: [['t', 'Título', 'text', p.t], ['f', '¿Para qué día?', 'date', p.f || hoy()], ['x', 'Devocional', 'area', p.x]], leccion: [['t', 'Título', 'text', p.t], ['x', 'Lección', 'area', p.x]], canto: [['t', 'Nombre del canto', 'text', p.t], ['l', 'Enlace de la letra o del video', 'url', p.l], ['x', 'Notas, por ejemplo el tono', 'area', p.x]] }[k];
   pide(p.id ? 'Cambiar' : TIPOS[k], [...c, ['nu', '¿Avisar a todos con una notificación?', 'sel', p.id ? 'no' : 'si', [['si', 'Sí, avisar'], ['no', 'No, solo publicarlo']]]], async () => {
     const v = i => c.some(z => z[0] === i) ? val(i) : ''; if (!v('t')) return 'Escribe el título.'; if (k === 'evento' && !v('f')) return 'Escoge la fecha.'; if (k === 'devocional' && !(v('f') && v('x'))) return 'Escribe el devocional y escoge el día.'; if (v('l') && !/^https:\/\//.test(v('l'))) return 'El enlace debe empezar con https://';
     await escribe('publicado/' + (p.id || nuevoId()), { k, t: v('t'), x: v('x'), f: v('f'), h: v('h'), l: v('l'), nu: val('nu') === 'si', b: false, d: S.sil.uid }, ['s'], true);
@@ -51,7 +53,9 @@ const A = {
   leePasaje(x) { const m = x.match(/^(.+?) (\d+)/), l = BI.findIndex(b => b.n === m[1]), y = pila.concat({ ...vista, y: scrollY }); A.abreCap(l + ':' + (m[2] - 1)); pila = y; $('atras').hidden = false; },
   letra(n) { S.tam = Math.min(30, Math.max(14, S.tam + +n)); save(); pinta(true); },
   marca() { const k = elegidos.map(i => `${S.lib}:${S.cap}:${i}`), q = k.every(x => S.mar[x]); k.forEach(x => { if (q) delete S.mar[x]; else S.mar[x] = 1; }); elegidos = []; save(); pinta(true); },
-  comV() { const v = BI[S.lib].c[S.cap]; comparte([...elegidos].sort((a, b) => a - b).map(i => v[i]).join(' ') + '\n' + refElegida()); }, oirV() { const v = BI[S.lib].c[S.cap]; lee([...elegidos].sort((a, b) => a - b).map(i => v[i]).join(' ')); }, nadaV() { elegidos = []; pinta(true); },
+  comV() { const v = BI[S.lib].c[S.cap]; comparte([...elegidos].sort((a, b) => a - b).map(i => v[i]).join(' ') + '\n' + refElegida()); }, oirV() { const v = BI[S.lib].c[S.cap]; lee([...elegidos].sort((a, b) => a - b).map(i => v[i]).join(' ')); }, explica() { const i = Math.min(...elegidos); ir('explica', `${S.lib}:${S.cap}:${i}`); }, dudaV(k) { const e = explicacion(k); pedir('estudio', `Tengo una duda sobre ${e.r}: `); },
+  textoExp(k) { const e = explicacion(k), x = e.x || e.g; return [e.r, e.t, x.s, x.e]; }, oirExp(k) { lee(A.textoExp(k).join('. ').slice(0, 3900)); }, comExp(k) { const [r, t, s, e] = A.textoExp(k); comparte(`${t}\n${r}\n\n${s}\n\n${e}`); },
+  nadaV() { elegidos = []; pinta(true); },
   oirCap() { lee((nomCap(S.lib, S.cap) + '. ' + BI[S.lib].c[S.cap].join(' ')).slice(0, 3900)); },
   rv60() { window.open(`https://www.biblegateway.com/passage/?search=${encodeURIComponent(BI[S.lib].n + ' ' + (S.cap + 1))}&version=RVR1960`, '_blank') || (location.href = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(BI[S.lib].n + ' ' + (S.cap + 1))}&version=RVR1960`); },
   comRef(r) { comparte(cita(r) + '\n' + r); }, oirRef(r) { lee(cita(r)); },
@@ -59,7 +63,7 @@ const A = {
   oirHis(i) { const h = HISTORIAS[i]; lee([h.t, ...h.x, h.e].join('. ')); },
   // Aprender
   termina(k) { if (S.lec[k]) delete S.lec[k]; else S.lec[k] = 1; save(); pinta(true); if (S.lec[k]) toast('Muy bien. Quedó anotado.'); }, tapa() { tapa = (tapa + 1) % 4; pinta(true); },
-  duda(t) { pedir('estudio', `Tengo una duda sobre la lección "${t}": `); }, pedir: () => pedir(),
+  duda(t) { pedir('estudio', `Tengo una duda sobre "${t}": `); }, comTema(i) { const [, t, , x] = TEMAS[i]; comparte(t + '\n\n' + x.trim().split('\n').filter(r => r[0] !== '?').map(r => r[0] === '@' ? `"${cita(r.slice(1).trim())}" (${r.slice(1).trim()})` : r[0] === '#' ? '\n' + r.slice(1).trim() : r).join('\n')); }, pedir: () => pedir(),
   // Oración
   async orar(i) { const ya = S.oro[i]; try { await llave(); if (ya) await borra(`publicado/${i}/oran/${S.sil.uid}`); else await escribe(`publicado/${i}/oran/${S.sil.uid}`, { n: S.n }, ['s']); if (ya) delete S.oro[i]; else S.oro[i] = 1; quienes[i] = Math.max(0, (quienes[i] || 0) + (ya ? -1 : 1)); save(); pinta(true); if (!ya) toast('Gracias por orar.'); } catch (e) { toast(e.message); } },
   async verOran(i) { try { const l = await busca('oran', { padre: '/publicado/' + i }); pide('Están orando', [['z', l.map(x => x.n).join(', ') || 'Nadie todavía.', 'txt']], () => '', 'Cerrar'); } catch (e) { toast(e.message); } },
