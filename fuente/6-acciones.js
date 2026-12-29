@@ -9,7 +9,7 @@ const pinta = (quieto = false) => {
   if (vista.v === 'avisos' || vista.v === 'aviso') { const u = Math.max(S.vis, ...S.P.map(x => Date.parse(x.s))); if (u > S.vis) { S.vis = u; save(); } }
   const raiz = esTab(vista.v) ? vista.v : pila.map(p => p.v).findLast(esTab), nu = { avisos: porVer(), oracion: S.jefe ? nuevas() : 0 };
   $('nv').innerHTML = TABS.map(([k, t]) => `<button data-a="tab" data-i="${k}"${k === raiz ? ' aria-current="page"' : ''}>${ico(k)}${t}${nu[k] ? `<span class="nu">${nu[k] > 99 ? '99+' : nu[k]}</span>` : ''}</button>`).join('');
-  if (vista.v === 'ajustes') $('hd').onchange = e => { S.hora = +e.target.value; save(); recuerda(); toast(S.hora < 0 ? 'Ya no te avisamos del versículo.' : 'Listo, te avisamos cada día.'); };
+  if (vista.v === 'ajustes' && $('hd')) $('hd').onchange = e => { S.hora = +e.target.value; save(); recuerda(); toast(S.hora < 0 ? 'Ya no te avisamos del versículo.' : 'Listo, te avisamos cada día.'); };
   if (vista.v === 'buscar') { $('fb').onsubmit = e => { e.preventDefault(); $('q').blur(); buscaEn($('q').value.trim()); }; }
   if (vista.v === 'himnos') $('fl').onsubmit = e => { e.preventDefault(); const q = $('ql').value.trim(); if (q) abreFuera(urlLetra(q)); };
   scrollTo(0, quieto ? y : 0);
@@ -76,7 +76,7 @@ const A = {
   publicar() { pide('¿Qué quieres publicar?', [['k', 'Escoge', 'sel', 'aviso', Object.entries(TIPOS)]], () => { const k = val('k'); setTimeout(() => forma(k), 30); }, 'Seguir'); },
   editar(i) { const p = pub(i); forma(p.k, p); },
   quitar(i) { pide('¿Borrar "' + pub(i).t + '"?', [['z', 'Se quita de todos los celulares.', 'txt']], async () => { await escribe('publicado/' + i, { t: '', x: '', b: true, nu: false }, ['s']); S.P = S.P.filter(x => x.id !== i); if (vista.v === 'aviso') window.atras(); await espera(); }, 'Borrar'); },
-  hermanos() { ir('hermanos'); }, invitar() { comparte(`Iglesia Plantío de Jehová\n\nYa tenemos app: la Biblia, devocional, peticiones de oración y avisos.\n\n1. Descárgala aquí (Android): ${LINK}\n2. Ábrela y escribe tu nombre.\n\nSi el celular pregunta, permite instalar desde el navegador.`); },
+  hermanos() { ir('hermanos'); }, invitar() { comparte(`Iglesia Plantío de Jehová\n\nYa tenemos app: la Biblia, devocional, peticiones de oración y avisos.\n\nANDROID: descárgala aquí, ábrela y escribe tu nombre. Si el celular pregunta, permite instalar desde el navegador.\n${LINK}\n\nIPHONE: abre este enlace en Safari, toca Compartir y luego Agregar a pantalla de inicio.\n${WEB}`); },
   encargado() {
     pide('Entrada del encargado', [['m', '¿Ya tienes cuenta en Plantío de Jehová o Mi Servicio?', 'sel', 'v', [['v', 'Sí, ya tengo cuenta'], ['n', 'No, crear una']]], ['c', 'Correo', 'email', S.mail], ['p', 'Contraseña', 'password']], async () => {
       if (!val('c') || val('p').length < 6) return 'Escribe tu correo y una contraseña de 6 letras o más.';

@@ -1,6 +1,10 @@
 // ===================== 1. BASE: datos guardados, avisos en pantalla y formularios =====================
 const $ = i => document.getElementById(i);
 const T = window.Telefono;                       // funciones de Android (null si se abre en un navegador)
+// La misma app abierta como página web, para quien tiene iPhone
+const WEB = 'https://jp7731815-prog.github.io/iglesia-plantio-de-jehova/app/';
+const IPHONE = !T && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1));
+const EN_INICIO = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const LLAVE = 'plantio1';                        // no la cambies: de ella dependen los datos guardados
 const INICIAL = { n: '', sil: null, jefe: 0, mail: '', P: [], u: '', pet: [], Q: [], qm: '', oro: {}, vis: 0, visQ: 0, lec: {}, mar: {}, fav: [], lib: 42, cap: 0, tam: 18, hora: 7, bat: 0 };
 let S = { ...INICIAL };
