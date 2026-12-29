@@ -4,8 +4,8 @@
 
 | Carpeta | Qué tiene |
 | --- | --- |
-| `contenido/` | Lecciones, temas de doctrina y vida cristiana, explicaciones de la Biblia, devocionales, historias, juegos, himnos y versículos. Es lo más fácil de cambiar |
-| `fuente/` | El código, en orden: base, nube, Biblia, pantallas, juegos y acciones |
+| `contenido/` | Lecciones, temas de doctrina y vida cristiana, explicaciones de la Biblia, devocionales, historias, cuentos para niños con sus dibujos, juegos, himnos y versículos. Es lo más fácil de cambiar |
+| `fuente/` | El código, en orden: base, nube, Biblia, pantallas, juegos, acciones e historias para niños |
 | `android/` | La parte de Android: notificaciones, voz y actualizaciones |
 | `firestore.rules` | Quién puede ver y escribir en Firebase |
 | `pruebas/` | Lo que se revisa solo antes de publicar |
